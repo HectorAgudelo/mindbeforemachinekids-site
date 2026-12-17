@@ -1,0 +1,13 @@
+#!/bin/sh
+# Blocks pushing directly to main. All changes must go through a branch + pull request.
+# Enable once per clone with: git config core.hooksPath .githooks
+# The owner can bypass in an emergency with: git push --no-verify
+
+while read local_ref local_sha remote_ref remote_sha; do
+  if [ "$remote_ref" = "refs/heads/main" ]; then
+    echo "Blocked: do not push directly to main."
+    echo "Create a branch and open a pull request instead (see AGENTS.md section 3)."
+    exit 1
+  fi
+done
+exit 0
