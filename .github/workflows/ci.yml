@@ -1,0 +1,48 @@
+# CI: runs on every pull request and every push to main.
+# Installs dependencies, then runs the same checks agents must run before a PR.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js (version from .nvmrc)
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      # Task 01 adds the typecheck script. Until then, this step is skipped.
+      - name: Typecheck
+        run: |
+          if npm run | grep -q "typecheck"; then
+            npm run typecheck
+          else
+            echo "No typecheck script yet (added in Task 01)."
+          fi
+
+      - name: Build
+        run: npm run build
+
+      # Once Task 01 turns on static export, the built site is in out/.
+      # Uploading it lets the owner download and open the exact files that would go live.
+      - name: Upload built site
+        if: hashFiles('out/index.html') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: out/
