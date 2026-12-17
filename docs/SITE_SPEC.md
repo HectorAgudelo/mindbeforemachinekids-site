@@ -89,4 +89,5 @@ Check text contrast (WCAG AA) for every pair you use. Dark text goes on yellow, 
 - Each page has its own `title` and `description` (from `content/site.ts`).
 - Open Graph image (for link previews on social media) made from the cover.
 - `sitemap.xml` and `robots.txt` (Next.js has built-in files for both).
+- A favicon (the browser tab icon) made from Quibbit's face on the cover. Until then the site has none: the Next.js logo favicon was removed on purpose.
 - `lang="en"` on the HTML element; the Spanish page sets its language too.
