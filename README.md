@@ -15,6 +15,7 @@ Needs Node.js (version in `.nvmrc`).
 npm ci                 # install
 npm run dev            # local site at http://localhost:3000
 npm run lint           # code checks
+npm run typecheck      # TypeScript checks
 npm run build          # builds the static site into out/
 ```
 
