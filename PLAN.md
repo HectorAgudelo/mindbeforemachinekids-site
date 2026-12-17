@@ -5,10 +5,11 @@ Work top to bottom, one task per branch and PR (see AGENTS.md section 3). Tasks 
 ## Phase 0: Setup
 
 - [x] **Task 00 (owner): Repo setup.** Repo created with `create-next-app` (recommended defaults) and pushed. Agent rules, spec, plan, PR template, CI and the main-branch hook added.
+- [x] **Task 00b (owner): Remove starter files.** Deleted the create-next-app leftovers: `public/` demo SVGs, `app/favicon.ico` (Next.js logo), the demo home page, Geist fonts, starter colors and dark mode, the starter README. `app/page.tsx` is a one-line placeholder.
 
 ## Phase 1: Coming-soon page (domain shows something real)
 
-- [ ] **Task 01: Static-site groundwork.** In `next.config.ts`: add `output: 'export'` and `images: { unoptimized: true }`; turn off `cacheComponents` and `partialPrefetching` (they block static export; see DECISIONS.md). Remove the starter page content and the unused starter files in `public/` (`next.svg`, `vercel.svg`, `file.svg`, `globe.svg`, `window.svg`). In `app/layout.tsx`: replace the Geist fonts with Lexend (`next/font/google`), set `lang="en"`, and read the site `title` and `description` from a new `content/site.ts`. In `app/globals.css`: add the brand color tokens from SITE_SPEC section 4 with Tailwind's `@theme`, and remove the starter's dark-mode colors. Add a `typecheck` script (`tsc --noEmit`) to `package.json`. Update `README.md` with how to run, check and build. `app/page.tsx` can show a plain placeholder heading for now. `npm run build` must create `out/index.html`.
+- [ ] **Task 01: Static-site groundwork.** In `next.config.ts`: add `output: 'export'` and `images: { unoptimized: true }`; turn off `cacheComponents` and `partialPrefetching` (they block static export; see DECISIONS.md). (The starter files are already gone, Task 00b.) In `app/layout.tsx`: add Lexend (`next/font/google`) and read the site `title` and `description` from a new `content/site.ts`. In `app/globals.css`: add the brand color tokens from SITE_SPEC section 4 with Tailwind's `@theme`. Add a `typecheck` script to `package.json` that runs `next typegen && tsc --noEmit` (Next.js generates types like `LayoutProps` itself; plain `tsc` fails on a fresh clone without them) and add it to the README's command list. `app/page.tsx` stays a plain placeholder, reading its heading from `content/site.ts`. `npm run build` must create `out/index.html`.
 - [ ] **Task 02: Coming-soon home page.** Build `/` per SITE_SPEC section 2 (Phase 1 version): cover, title, one or two sentences for parents, "Coming soon to Amazon", footer. All words in `content/site.ts`. Mobile first; screenshots at 390px and 1280px in the PR. **HUMAN GATE: owner approves the look and the wording.**
 - [ ] **Task 03 (owner): Go live.** Create the Cloudflare Pages project from this repo (build command `npm run build`, output folder `out`), connect mindbeforemachinekids.com (and `www`), and check the live site on a phone.
 
@@ -22,5 +23,5 @@ Work top to bottom, one task per branch and PR (see AGENTS.md section 3). Tasks 
 
 ## Phase 3: Launch
 
-- [ ] **Task 09: SEO basics.** Page titles and descriptions, Open Graph image from the cover, `sitemap.xml`, `robots.txt` (SITE_SPEC section 6).
+- [ ] **Task 09: SEO basics.** Page titles and descriptions, Open Graph image from the cover, `sitemap.xml`, `robots.txt`, and a favicon (SITE_SPEC section 6).
 - [ ] **Task 10: "Buy on Amazon" button and social links.** Replace "Coming soon" with the Amazon button (owner gives the link once the book is live). Add Instagram and Pinterest links. **HUMAN GATE: owner checks the Amazon link.**
